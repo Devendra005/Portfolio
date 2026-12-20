@@ -2,7 +2,7 @@ document.documentElement.classList.add('js');
 
 const typingElement = document.getElementById('typing-text');
 if (typingElement && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const phrases = ['AI Enthusiast', 'Data Science Learner', 'Future Innovator', 'Python Developer'];
+  const phrases = ['Machine Learning Engineer', 'Python Developer', 'Data Science Engineer'];
   let phraseIndex = 0;
   let characterIndex = 0;
   let deleting = false;
@@ -40,6 +40,94 @@ window.addEventListener('scroll', () => {
 
 const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!reducedMotion) {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'ambient-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.prepend(canvas);
+
+  const context = canvas.getContext('2d');
+  let width = 0;
+  let height = 0;
+  let particles = [];
+
+  function resizeAmbientCanvas() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const count = Math.min(38, Math.floor(width / 38));
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.12,
+      vy: (Math.random() - 0.5) * 0.12,
+      radius: Math.random() * 1.1 + 0.35
+    }));
+  }
+
+  function drawAmbient() {
+    context.clearRect(0, 0, width, height);
+    particles.forEach((particle, index) => {
+      particle.x += particle.vx;
+      particle.y += particle.vy;
+      if (particle.x < 0 || particle.x > width) particle.vx *= -1;
+      if (particle.y < 0 || particle.y > height) particle.vy *= -1;
+
+      context.beginPath();
+      context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+      context.fillStyle = 'rgba(88, 203, 209, 0.32)';
+      context.fill();
+
+      for (let nextIndex = index + 1; nextIndex < particles.length; nextIndex++) {
+        const next = particles[nextIndex];
+        const distance = Math.hypot(particle.x - next.x, particle.y - next.y);
+        if (distance < 110) {
+          context.beginPath();
+          context.moveTo(particle.x, particle.y);
+          context.lineTo(next.x, next.y);
+          context.strokeStyle = `rgba(88, 203, 209, ${0.07 * (1 - distance / 110)})`;
+          context.lineWidth = 0.6;
+          context.stroke();
+        }
+      }
+    });
+    window.requestAnimationFrame(drawAmbient);
+  }
+
+  resizeAmbientCanvas();
+  window.addEventListener('resize', resizeAmbientCanvas, { passive: true });
+  drawAmbient();
+
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  if (finePointer.matches) {
+    document.querySelectorAll('.project-card, .skill-group').forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${-y * 2.5}deg) rotateY(${x * 2.5}deg) translateY(-2px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  const heroInner = document.querySelector('.hero-inner');
+  if (heroInner && finePointer.matches) {
+    window.addEventListener('pointermove', event => {
+      const x = (event.clientX / window.innerWidth - 0.5) * 8;
+      const y = (event.clientY / window.innerHeight - 0.5) * 8;
+      heroInner.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    }, { passive: true });
+  }
+}
 
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion) {
   const clearPointerGlow = () => {
