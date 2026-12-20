@@ -61,13 +61,14 @@ if (!reducedMotion) {
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const count = Math.min(38, Math.floor(width / 38));
+    const count = Math.min(width < 600 ? 26 : 52, Math.floor(width / (width < 600 ? 18 : 26)));
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.12,
-      vy: (Math.random() - 0.5) * 0.12,
-      radius: Math.random() * 1.1 + 0.35
+      vx: (Math.random() - 0.5) * 0.18,
+      vy: (Math.random() - 0.5) * 0.18,
+      radius: Math.random() * 1.25 + 0.65,
+      color: Math.random() > 0.72 ? '157, 145, 199' : '88, 203, 209'
     }));
   }
 
@@ -81,18 +82,22 @@ if (!reducedMotion) {
 
       context.beginPath();
       context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-      context.fillStyle = 'rgba(88, 203, 209, 0.32)';
+      context.fillStyle = `rgba(${particle.color}, 0.62)`;
+      context.shadowColor = `rgba(${particle.color}, 0.7)`;
+      context.shadowBlur = particle.radius > 1.4 ? 8 : 4;
       context.fill();
+      context.shadowBlur = 0;
 
       for (let nextIndex = index + 1; nextIndex < particles.length; nextIndex++) {
         const next = particles[nextIndex];
         const distance = Math.hypot(particle.x - next.x, particle.y - next.y);
-        if (distance < 110) {
+        if (distance < 135) {
           context.beginPath();
           context.moveTo(particle.x, particle.y);
           context.lineTo(next.x, next.y);
-          context.strokeStyle = `rgba(88, 203, 209, ${0.07 * (1 - distance / 110)})`;
-          context.lineWidth = 0.6;
+          const color = particle.color === next.color ? particle.color : '120, 166, 190';
+          context.strokeStyle = `rgba(${color}, ${0.16 * (1 - distance / 135)})`;
+          context.lineWidth = 0.7;
           context.stroke();
         }
       }
