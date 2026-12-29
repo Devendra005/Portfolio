@@ -603,6 +603,11 @@ section { min-height: 100vh; padding: 104px 0 60px; position: relative; scroll-m
   font-size: 1.15rem;
   transition: var(--transition);
 }
+.skill-icon [class^="devicon-"],
+.skill-icon [class*=" devicon-"] {
+  font-size: 1.45rem;
+  line-height: 1;
+}
 .skill-node:hover .skill-icon { transform: scale(1.06); filter: drop-shadow(0 0 8px currentColor); }
 .skill-name {
   min-width: 0;
@@ -628,10 +633,22 @@ section { min-height: 100vh; padding: 104px 0 60px; position: relative; scroll-m
 /* Skill color themes */
 .s-python .skill-icon { color: #3b82f6; }
 .s-dsa .skill-icon { color: #10b981; }
+.s-mysql .skill-icon { color: #4479a1; }
+.s-c .skill-icon { color: #4d8fff; }
+.s-java .skill-icon { color: #f97316; }
+.s-numpy .skill-icon { color: #4d77cf; }
+.s-pandas .skill-icon { color: #9b59b6; }
+.s-matplotlib .skill-icon { color: #e67e22; }
+.s-seaborn .skill-icon { color: #76b7b2; }
+.s-sklearn .skill-icon { color: #f89939; }
 .s-ml .skill-icon { color: #00f5ff; }
 .s-dl .skill-icon { color: #b44dff; }
+.s-sklearn .skill-icon .devicon-scikitlearn-plain,
+.s-ml .skill-icon .devicon-scikitlearn-plain { color: #f89939; }
+.s-dl .skill-icon .fa-brain { color: #b44dff; }
 .s-html .skill-icon { color: #f97316; }
 .s-css .skill-icon { color: #3b82f6; }
+.s-js .skill-icon { color: #f7df1e; }
 
 /* ─── PYTHON LIBRARIES WITHIN SKILLS ─── */
 .skill-group-libraries {
