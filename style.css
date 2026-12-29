@@ -608,7 +608,11 @@ section { min-height: 100vh; padding: 104px 0 60px; position: relative; scroll-m
   font-size: 1.45rem;
   line-height: 1;
 }
-.skill-node:hover .skill-icon { transform: scale(1.06); filter: drop-shadow(0 0 8px currentColor); }
+.skill-node:hover .skill-icon { transform: scale(1.06); }
+.skill-icon > i {
+  transition: filter 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.skill-node:hover .skill-icon > i { filter: drop-shadow(0 0 8px currentColor); }
 .skill-name {
   min-width: 0;
   font-size: 0.9rem;
@@ -1491,18 +1495,6 @@ section {
   background: transparent;
   color: var(--text-secondary);
 }
-.s-python .skill-icon,
-.s-dsa .skill-icon,
-.s-mysql .skill-icon,
-.s-c .skill-icon,
-.s-java .skill-icon,
-.s-ml .skill-icon,
-.s-dl .skill-icon,
-.s-html .skill-icon,
-.s-css .skill-icon {
-  color: var(--text-primary);
-}
-
 .project-card {
   overflow: hidden;
   border-radius: 8px;
@@ -1700,9 +1692,12 @@ footer {
   will-change: transform;
 }
 .project-card:hover .project-icon-wrap,
-.skill-node:hover .skill-icon,
 .education-item:hover .education-marker {
   transform: translateY(-3px) rotate(-2deg);
+  transition: transform 260ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+.skill-node:hover .skill-icon {
+  transform: translateY(-3px) rotate(-2deg) scale(1.06);
   transition: transform 260ms cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 .project-card:hover .project-title {
